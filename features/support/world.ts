@@ -7,6 +7,7 @@ export class PlaywrightWorld extends World {
   readonly testEmail: string;
   readonly testPassword: string;
   readonly fixtures: PlaywrightFixtures;
+  bookAuthors: string[] = [];
   screenshotStepNumber = 0;
 
   constructor(options: IWorldOptions) {
@@ -31,6 +32,14 @@ export class PlaywrightWorld extends World {
 
   get infiniteScrollPage() {
     return this.fixtures.infiniteScrollPage;
+  }
+
+  get bankPage() {
+    return this.fixtures.bankPage;
+  }
+
+  get booksTablePage() {
+    return this.fixtures.booksTablePage;
   }
 
   get yopmail() {

@@ -17,6 +17,7 @@ npx playwright install chromium
 
 ```powershell
 npm test
+npm run test:playwright
 npm run typecheck
 ```
 
@@ -35,6 +36,13 @@ keeping each scenario isolated.
 ## Test reports and artifacts
 
 `npm test` writes Cucumber HTML, JSON, and JUnit reports to `reports/`.
+`npm run test:playwright` writes the Playwright HTML report to
+`playwright-report/`. Open the latest report with:
+
+```powershell
+npm run test:playwright:report
+```
+
 Step screenshots are saved in `screenshots/` and attached to the Cucumber HTML
 report. Each scenario also records a Playwright trace in `reports/traces/` and
 browser videos in `reports/videos/`. Open a trace with:
@@ -81,3 +89,15 @@ packages or audio files are needed.
 Open `scripts/how-playwright-works-animation.html` for an animated overview of
 the browser, context, page, locator, action, assertion, and cleanup flow, using
 the infinite-scroll page object as its example.
+
+## Parking simulator
+
+Open `scripts/parking-car-simulator.html` directly in a browser to play the
+top-down parking simulator. Use the arrow keys or WASD to drive and steer,
+Space to brake, and park fully inside the highlighted bay at low speed. The
+simulator tracks time and bumps; use **Reset car** to try again. A steering
+wheel animation reflects the steering input. The lot uses a consistent 30
+pixels-per-meter scale: a 1.8 × 4.4 m car, 2.5 × 5 m parking bays, and a 6 m
+aisle. Its illustrative compact-car bicycle model uses a 2.7 m wheelbase and
+5.3 m turning radius; reverse traces the same arc backward. These are
+representative values, not specifications for every real vehicle.

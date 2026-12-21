@@ -1,6 +1,8 @@
 import { chromium, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
+import { BankPage } from "../../src/pages/bank.page";
+import { BooksTablePage } from "../../src/pages/books-table.page";
 import { InfiniteScrollPage } from "../../src/pages/infinite-scroll.page";
 import { QaPlaygroundPage } from "../../src/pages/qa-playground.page";
 import { YopmailPage } from "../../src/pages/yopmail.page";
@@ -10,6 +12,8 @@ export class PlaywrightFixtures {
   private context?: BrowserContext;
   private page?: Page;
   private traceStarted = false;
+  private bank?: BankPage;
+  private booksTable?: BooksTablePage;
   private app?: QaPlaygroundPage;
   private infiniteScroll?: InfiniteScrollPage;
   private mail?: YopmailPage;
@@ -25,6 +29,8 @@ export class PlaywrightFixtures {
     await this.context.tracing.start({ screenshots: true, snapshots: true, sources: true });
     this.traceStarted = true;
     this.page = await this.context.newPage();
+    this.bank = new BankPage(this.browser);
+    this.booksTable = new BooksTablePage(this.page);
     this.app = new QaPlaygroundPage(this.page);
     this.infiniteScroll = new InfiniteScrollPage(this.page);
     this.mail = new YopmailPage();
@@ -35,6 +41,7 @@ export class PlaywrightFixtures {
     const browser = this.browser;
 
     try {
+      await this.bank?.close();
       if (context && this.traceStarted) {
         await context.tracing.stop({ path: tracePath });
         this.traceStarted = false;
@@ -47,6 +54,8 @@ export class PlaywrightFixtures {
         this.context = undefined;
         this.browser = undefined;
         this.page = undefined;
+        this.bank = undefined;
+        this.booksTable = undefined;
         this.app = undefined;
         this.infiniteScroll = undefined;
         this.mail = undefined;
@@ -66,6 +75,20 @@ export class PlaywrightFixtures {
       throw new Error("The page fixture has not been initialized");
     }
     return this.page;
+  }
+
+  get bankPage(): BankPage {
+    if (!this.bank) {
+      throw new Error("The bank page fixture has not been initialized");
+    }
+    return this.bank;
+  }
+
+  get booksTablePage(): BooksTablePage {
+    if (!this.booksTable) {
+      throw new Error("The books table page fixture has not been initialized");
+    }
+    return this.booksTable;
   }
 
   get qaPlayground(): QaPlaygroundPage {
