@@ -13,6 +13,13 @@ npm install
 npx playwright install chromium
 ```
 
+## Playwright MCP in VS Code
+
+Use GitHub Copilot with Playwright MCP to explore a running browser flow. This
+is separate from running the repository's Playwright tests. See the
+[Playwright MCP guide](./PLAYWRIGHT-MCP-GUIDE.md) for setup, prompts, and
+troubleshooting.
+
 ## Run
 
 ```powershell
