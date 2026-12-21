@@ -4,3 +4,7 @@ java/target/
 reports/
 java/reports/
 screenshots/
+/playwright/.auth/
+/playwright-report/
+/test-results/
+/tests/downloads/

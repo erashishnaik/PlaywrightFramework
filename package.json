@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "test": "cucumber-js --config cucumber.cjs",
+    "test:playwright": "playwright test",
+    "test:playwright:report": "playwright show-report",
     "read-table": "ts-node scripts/read-table.ts",
     "color-game": "ts-node scripts/colorGame.ts",
     "locator-practice": "ts-node scripts/LocatorPractice.ts",

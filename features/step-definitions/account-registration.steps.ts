@@ -2,7 +2,7 @@ import { Given, Then, When } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
 import { PlaywrightWorld } from "../support/world";
 
-Given("I open the QA Playground", async function (this: PlaywrightWorld) {
+Given("I open the QA Playground", async function  (this: PlaywrightWorld) {
   await this.qaPlayground.open();
 });
 
