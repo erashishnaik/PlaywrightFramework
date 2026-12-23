@@ -2,13 +2,14 @@ package com.example.bdd;
 
 import com.example.bdd.pages.InfiniteScrollPage;
 import com.example.bdd.pages.QaPlaygroundPage;
-import com.example.bdd.pages.YopmailPage;
+import com.example.bdd.email.MaildropInbox;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import java.nio.file.Path;
+import java.util.UUID;
 
 public class TestWorld {
     private Playwright playwright;
@@ -18,11 +19,11 @@ public class TestWorld {
     private boolean traceStarted;
     private QaPlaygroundPage qaPlayground;
     private InfiniteScrollPage infiniteScrollPage;
-    private YopmailPage yopmail;
+    private MaildropInbox maildropInbox;
     private int screenshotStepNumber;
     private final String testName = System.getenv().getOrDefault("TEST_NAME", "Ashish");
     private final String testEmail = System.getenv().getOrDefault(
-            "TEST_EMAIL", "ashishbdd" + System.currentTimeMillis() + "@yopmail.com");
+            "TEST_EMAIL", "pw-" + UUID.randomUUID().toString().replace("-", "") + "@maildrop.cc");
     private final String testPassword = System.getenv().getOrDefault("TEST_PASSWORD", "Test@1234");
 
     public void start(Path reportsDirectory) {
@@ -43,7 +44,7 @@ public class TestWorld {
         page.setDefaultTimeout(10_000);
         qaPlayground = new QaPlaygroundPage(page);
         infiniteScrollPage = new InfiniteScrollPage(page);
-        yopmail = new YopmailPage();
+        maildropInbox = new MaildropInbox();
         screenshotStepNumber = 0;
     }
 
@@ -89,8 +90,8 @@ public class TestWorld {
         return requireInitialized(infiniteScrollPage, "The infinite scroll page fixture has not been initialized");
     }
 
-    public YopmailPage yopmail() {
-        return requireInitialized(yopmail, "The Yopmail page fixture has not been initialized");
+    public MaildropInbox maildropInbox() {
+        return requireInitialized(maildropInbox, "The Maildrop inbox fixture has not been initialized");
     }
 
     public String testName() {

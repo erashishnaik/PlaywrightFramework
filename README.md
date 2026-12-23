@@ -21,9 +21,12 @@ npm run test:playwright
 npm run typecheck
 ```
 
-The registration scenario creates a fresh disposable Yopmail address per run.
-Set `TEST_EMAIL`, `TEST_NAME`, or `TEST_PASSWORD` to override its test data.
-Set `HEADLESS=false` to run Chromium with a visible window.
+The registration scenario creates a unique public [Maildrop](https://maildrop.cc/)
+address and reads the verification email through its free API. Do not use
+personal or sensitive data in this disposable inbox. Set `TEST_EMAIL` to
+override the address; it must end in `@maildrop.cc`. Set `TEST_NAME` or
+`TEST_PASSWORD` to override the other test data. Set `HEADLESS=false` to run
+Chromium with a visible window.
 
 ## Scenario fixtures
 

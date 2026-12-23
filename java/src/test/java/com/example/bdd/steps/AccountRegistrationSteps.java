@@ -33,9 +33,9 @@ public class AccountRegistrationSteps {
         world.qaPlayground().returnToSignIn();
     }
 
-    @When("I verify the registration email in Yopmail")
-    public void verifyRegistrationEmail() {
-        Page verificationPage = world.yopmail().verifyAddress(world.browserContext(), world.testEmail());
+    @When("I verify the registration email in Maildrop")
+    public void verifyRegistrationEmail() throws Exception {
+        Page verificationPage = world.maildropInbox().verifyAddress(world.browserContext(), world.testEmail());
         require(verificationPage.url().matches("(?i).*qaplayground\\.com.*"),
                 "The email verification page did not navigate to QA Playground: " + verificationPage.url());
     }

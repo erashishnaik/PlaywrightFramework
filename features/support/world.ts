@@ -1,4 +1,5 @@
 import { World, type IWorldOptions } from "@cucumber/cucumber";
+import { randomUUID } from "node:crypto";
 import type { BrowserContext, Page } from "@playwright/test";
 import { PlaywrightFixtures } from "./fixtures";
 
@@ -14,7 +15,8 @@ export class PlaywrightWorld extends World {
     super(options);
     this.fixtures = new PlaywrightFixtures();
     this.testName = process.env.TEST_NAME ?? "Ashish";
-    this.testEmail = process.env.TEST_EMAIL ?? `ashishbdd${Date.now()}@yopmail.com`;
+    this.testEmail =
+      process.env.TEST_EMAIL ?? `pw-${randomUUID().replace(/-/g, "")}@maildrop.cc`;
     this.testPassword = process.env.TEST_PASSWORD ?? "Test@1234";
   }
 
@@ -42,7 +44,7 @@ export class PlaywrightWorld extends World {
     return this.fixtures.booksTablePage;
   }
 
-  get yopmail() {
-    return this.fixtures.yopmail;
+  get maildropInbox() {
+    return this.fixtures.maildropInbox;
   }
 }
