@@ -11,8 +11,10 @@ public class YopmailPage {
         mailPage.setDefaultTimeout(10_000);
         mailPage.navigate("https://yopmail.com/", new Page.NavigateOptions().setWaitUntil(
                 com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
-        mailPage.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Login")).fill(email);
-        mailPage.getByTitle("Check Inbox @yopmail.com").click();
+        mailPage.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions()
+                .setName("Enter your chosen disposable email address"))
+                .fill(email);
+        mailPage.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Open inbox")).click();
 
         Locator verificationLink = mailPage.frameLocator("iframe[name=\"ifmail\"]")
                 .getByRole(AriaRole.LINK, new com.microsoft.playwright.FrameLocator.GetByRoleOptions()

@@ -6,8 +6,10 @@ export class YopmailPage {
   async verifyAddress(context: BrowserContext, email: string): Promise<Page> {
     this.page = await context.newPage();
     await this.page.goto("https://yopmail.com/", { waitUntil: "domcontentloaded" });
-    await this.page.getByRole("textbox", { name: "Login" }).fill(email);
-    await this.page.getByTitle("Check Inbox @yopmail.com").click();
+    await this.page
+      .getByRole("textbox", { name: "Enter your chosen disposable email address" })
+      .fill(email);
+    await this.page.getByRole("button", { name: "Open inbox" }).click();
 
     const verificationLink = this.page
       .locator('iframe[name="ifmail"]')
