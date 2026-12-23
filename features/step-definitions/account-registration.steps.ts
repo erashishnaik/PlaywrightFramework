@@ -18,10 +18,17 @@ Then("I can return to the sign-in form", async function (this: PlaywrightWorld) 
   await this.qaPlayground.returnToSignIn();
 });
 
-When("I verify the registration email in Yopmail", async function (this: PlaywrightWorld) {
-  const verificationPage = await this.yopmail.verifyAddress(this.browserContext, this.testEmail);
-  await expect(verificationPage).toHaveURL(/qaplayground\.com/);
-});
+When(
+  "I verify the registration email in Maildrop",
+  { timeout: 60_000 },
+  async function (this: PlaywrightWorld) {
+    const verificationPage = await this.maildropInbox.verifyAddress(
+      this.browserContext,
+      this.testEmail,
+    );
+    await expect(verificationPage).toHaveURL(/qaplayground\.com/);
+  },
+);
 
 When("I sign in to the new account", async function (this: PlaywrightWorld) {
   await this.qaPlayground.signIn(this.testEmail, this.testPassword);

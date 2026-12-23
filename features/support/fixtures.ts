@@ -5,7 +5,7 @@ import { BankPage } from "../../src/pages/bank.page";
 import { BooksTablePage } from "../../src/pages/books-table.page";
 import { InfiniteScrollPage } from "../../src/pages/infinite-scroll.page";
 import { QaPlaygroundPage } from "../../src/pages/qa-playground.page";
-import { YopmailPage } from "../../src/pages/yopmail.page";
+import { MaildropInbox } from "../../src/services/maildrop-inbox";
 
 export class PlaywrightFixtures {
   private browser?: Browser;
@@ -16,7 +16,7 @@ export class PlaywrightFixtures {
   private booksTable?: BooksTablePage;
   private app?: QaPlaygroundPage;
   private infiniteScroll?: InfiniteScrollPage;
-  private mail?: YopmailPage;
+  private maildrop?: MaildropInbox;
 
   async setup(reportsDirectory: string): Promise<void> {
     await mkdir(join(reportsDirectory, "videos"), { recursive: true });
@@ -33,7 +33,7 @@ export class PlaywrightFixtures {
     this.booksTable = new BooksTablePage(this.page);
     this.app = new QaPlaygroundPage(this.page);
     this.infiniteScroll = new InfiniteScrollPage(this.page);
-    this.mail = new YopmailPage();
+    this.maildrop = new MaildropInbox();
   }
 
   async teardown(tracePath: string): Promise<void> {
@@ -58,7 +58,7 @@ export class PlaywrightFixtures {
         this.booksTable = undefined;
         this.app = undefined;
         this.infiniteScroll = undefined;
-        this.mail = undefined;
+        this.maildrop = undefined;
       }
     }
   }
@@ -105,10 +105,10 @@ export class PlaywrightFixtures {
     return this.infiniteScroll;
   }
 
-  get yopmail(): YopmailPage {
-    if (!this.mail) {
-      throw new Error("The Yopmail page fixture has not been initialized");
+  get maildropInbox(): MaildropInbox {
+    if (!this.maildrop) {
+      throw new Error("The Maildrop inbox fixture has not been initialized");
     }
-    return this.mail;
+    return this.maildrop;
   }
 }
