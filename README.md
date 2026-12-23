@@ -80,7 +80,10 @@ The GitHub Actions workflow runs on pushes, pull requests, and manual dispatch.
 It checks the TypeScript project, runs the Cucumber and Playwright suites, and
 runs the Java Cucumber suite in a separate job. Chromium is installed for each
 runtime, and test reports, traces, videos, and screenshots are uploaded as
-workflow artifacts. The workflow validates the project; it does not deploy it.
+workflow artifacts. On pushes to non-default, non-Dependabot branches, it
+creates or reuses a pull request targeting the default branch. Auto-merge is
+enabled only after both test jobs pass; draft and fork pull requests are not
+auto-merged. The workflow validates the project; it does not deploy it.
 
 ## Locator animation
 
