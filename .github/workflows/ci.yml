@@ -35,6 +35,13 @@ jobs:
         id: cucumber
         run: npm test
 
+      - name: Prepare the upload-test fixture
+        if: ${{ !cancelled() && steps.cucumber.outcome != 'skipped' }}
+        run: |
+          mkdir -p "$HOME/Downloads"
+          printf 'Playwright CI upload fixture\n' > "$HOME/Downloads/transcript_1797151096935.pdf"
+          echo "USERPROFILE=$HOME" >> "$GITHUB_ENV"
+
       - name: Run Playwright tests
         if: ${{ !cancelled() && steps.cucumber.outcome != 'skipped' }}
         run: npm run test:playwright
