@@ -74,6 +74,14 @@ to `java/screenshots/`. It accepts the same `TEST_EMAIL`, `TEST_NAME`,
 `TEST_PASSWORD`, and `HEADLESS=false` environment variables as the TypeScript
 version.
 
+## Continuous integration
+
+The GitHub Actions workflow runs on pushes, pull requests, and manual dispatch.
+It checks the TypeScript project, runs the Cucumber and Playwright suites, and
+runs the Java Cucumber suite in a separate job. Chromium is installed for each
+runtime, and test reports, traces, videos, and screenshots are uploaded as
+workflow artifacts. The workflow validates the project; it does not deploy it.
+
 ## Locator animation
 
 Open `scripts/colorGame-locator-animation.html` directly in a browser to view
